@@ -60,6 +60,37 @@ _Note: This is not the final schema of the root object, just what is currently h
 
 ## Users
 `/users`  
-**Description**: Modifiable fields about the user that is not related to authentication.
+**Description**: Modifiable fields about the user that is not related to authentication.  
+**Contents:** Contains key, value pairs where the keys are user UIDs and the values are the corresponding User object.
+
+### User  
+`/users/[USER_UID]`  
+**Description**: Information on the user that is solely related the user without authentication.  
+**Contents:** Contains user-specific values. There are two variants of this object, a _student_ object and a admin_ object.  
+
+**Student**
+```JSON
+{
+  "approvalStatus" : BOOLEAN,
+  "email" : STRING ,
+  "firstName" : STRING,
+  "lastName" : STRING,
+  "points" : NUMBER,
+  "role" : ENUM/STRING,
+  "studentId" : NUMBER
+}
+```
+
+**Admin**
+```JSON
+{
+  "email" : STRING ,
+  "firstName" : STRING,
+  "lastName" : STRING,
+  "role" : ENUM/STRING
+}
+
+```
+
 
 
