@@ -2,13 +2,25 @@ This page will contain schemas and additional information on the objects in the 
 
 # cpceed 
 `/`  
-Description: This is the top layer of the database where all else spawns from.
+**Description**: This is the top layer of the database where all else spawns from.    
+**Contents**:
+```JSON
+{
+  "aepoints" : {
+    ...
+  },
+  "users" : {
+    ...
+  }
+}
+
+```
+_Note: This is not the final schema of the root object, just what is currently here._
 
 ## Activity & Event points
 `/aepoints`  
-Description: Static data containing various information about all Activities and Events such as description and point value. 
-
-This is exactly how it appears in the database at `/aepoints`
+**Description**: Static data containing various information about all Activities and Events such as description and point value.   
+**Contents**: This is exactly how it appears in the database at `/aepoints`
 ```JSON
 {
   "career" : {
@@ -48,6 +60,6 @@ This is exactly how it appears in the database at `/aepoints`
 
 ## Users
 `/users`  
-Description: Modifiable fields about the user that is not related to authentication.
+**Description**: Modifiable fields about the user that is not related to authentication.
 
 
