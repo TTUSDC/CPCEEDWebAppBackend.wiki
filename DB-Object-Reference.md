@@ -11,6 +11,9 @@ This page will contain schemas and additional information on the objects in the 
   },
   "users" : {
     ...
+  },
+  "events" : {
+    ...
   }
 }
 
@@ -66,7 +69,7 @@ _Note: This is not the final schema of the root object, just what is currently h
 ### User  
 `/users/[USER_UID]`  
 **Description**: Information on the user that is solely related the user without authentication.  
-**Contents:** Contains user-specific values. There are two variants of this object, a _student_ object and a admin_ object.  
+**Contents:** Contains user-specific values. There are two variants of this object, a _student_ object and a admin_ object. For the time being, assume all fields are required.
 
 **Student**
 ```JSON
@@ -92,5 +95,23 @@ _Note: This is not the final schema of the root object, just what is currently h
 
 ```
 
+## Events
+`/events`   
+**Description**: Contains all event objects   
+**Contents:** Contains key, value pairs where the keys are event UIDs and the values are the corresponding Event object.
 
-
+### Event
+`/events/[EVENT-UID]`  
+**Description:** All the information for a specific event.  
+**Contents:** For the time being, assume all fields required.
+```JSON
+{
+  "category" : ENUM/STRING,
+  "contact" : STRING,
+  "creator" : USER-UID,
+  "datetime" : DATE-TIME STRING,
+  "description" : STRING,
+  "location" : STRING,
+  "title" : STRING
+}
+```
