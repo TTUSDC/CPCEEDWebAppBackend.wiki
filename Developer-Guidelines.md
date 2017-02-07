@@ -1,0 +1,1 @@
+See [here](https://github.com/TTUSDC/CPCEEDWebApp/wiki/Developer-Guidelines) for our main developer guidelines.
