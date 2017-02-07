@@ -1,50 +1,106 @@
+# Contents
+-   [Events](#events)
+-   [Reports](#reports)
+-   [Users](#users)
+-   [Auth](#auth)
+
+## Events
 | Method         	| Endpoint  		| Verb 		| Description                              	|
 |----------------	|-----------		|------		|------------------------------------------	|
-| CreateEvent   	| /coordinator/event 	| POST  	| Coordinators have the ability to create new events 	|
-| UpdateReport   	| /coordinator/report 	| PUT  	 	| Coordinators have the ability to update existing reports 	|
-| SubmitReport   	| /student/report 	| POST  	| Students have the ability to submit new reports 	|
-| RegisterUser   	| /user/register 	| POST  	| Users have the ability to register themselves 	|
-| UserAuth   	| /auth/login 	| POST  	| Users have the ability to login in using their username and password 	|
-| UserObjectCreation `?`   	| /user/create 	| POST  	| Users have the ability to create new user objects (_in progress_) 	|
+| [CreateEvent](#createevent)   	| `/events` 	    | POST  	| Creates an event from a JSON representation |
+| [GetEvent](#getevent)       	| `/events/:uid` 	| GET  	 	| Returns an event |
+| [EditEvent](#editevent)      	| `/events/:uid` 	| PUT   	| Modify the event. Skipped fields will not change |
+| [DeleteEvent](#deleteevent)   	| `/events/:uid` 	| DELETE 	| Delete an event |
+[//]: # ( | [GetAllReports](#getallreports)  	| `/events/:uid/reports` 	| GET 	| Get all the reports associated to the event | )
+
+### CreateEvent
+Creates an event from a JSON representation.
+-   **Endpoint**: `/events`
+-   **Verb**: GET
+-   **Request**:
+
+    ```json
+    {
+      "creator": {
+        "uid": "5"
+      },
+      "category": {
+        "uid": "27",
+        "name": "presentation",
+        "points": "1"
+      },
+      "dateTime": "yyyyMMddhhmmss",
+      "location": "1234 ABC Street",
+      "title": "Time - A Presentation On Time Management",
+      "description": "A presenter will come speak about the...",
+      "image": ""
+    }
+    ```
+-   **Response**:
+
+    STATUS 200 - Returns a link to the created event
+    ```json
+    {
+      "uid": "12",
+      "url": "https://www.this.com/events/12"
+    }
+    ```
+
+    STATUS 400 - Returned if input is invalid
+    ```json
+    {
+      "errors": [
+        "An event title is required",
+        "Event time is invalid"
+      ]
+    }
+    ```
+
+### GetEvent
+
+### EditEvent
+
+### DeleteEvent
 
 
-# CreateEvent
-_POST_  _/coordinator/event_
+## Reports
+| Method         	| Endpoint  		| Verb 		| Description                              	|
+|----------------	|-----------		|------		|------------------------------------------	|
+| [CreateReport](#createreport)   	| `/reports` 	  | POST  	| Creates an report from a JSON representation |
+| [GetReport](#getreport)       | `/reports/:uid` | GET  	 	| Returns a report |
+| [EditReport](#editreport)      | `/reports/:uid` | PUT   	| Modify the report. Skipped fields will not change |
+| [DeleteReport](#deletereport)   	| `/reports/:uid` | DELETE 	| Delete a report |
 
-### Request
-Example
-```json
-{
-    "name": "Meeting with the President",
-    "location": "The White House",
-    "points": "9",
-    ...
-}
-```
+### CreateReport
 
-### Response
-Example
+### GetReport
 
-Status 201 - _application/json_ Returns a link to the created event.
-```json
-{
-  "id": "5",
-  "self": "http://www.websitename.com/event/5"
-}
-```
+### EditReport
 
-Status 400 - Returned if the input is invalid (i.e. missing required fields, invalid field values).
-```json
-{
-  "errors": [
-    "Event name is required",
-    "Event points must be a numeric value greater than 0"
-  ]
-}
-```
+### DeleteReport
 
-# UpdateReport
+## Users
+| Method         	| Endpoint  		| Verb 		| Description                              	|
+|----------------	|-----------		|------		|------------------------------------------	|
+| [CreateUser](#createuser)   	  | `/users` 	    | POST  	| Creates an user from a JSON representation |
+| [GetUser](#getuser)         | `/users/:uid`   | GET  	 	| Returns a user |
+| [EditUser](#edituser)        | `/users/:uid`   | PUT   	| Modify the user. Skipped fields will not change |
+| [DeleteUser](#deleteuser)   	  | `/users/:uid`   | DELETE 	| Delete a user |
 
-# SubmitReport
+### CreateUser
 
-# RegisterUser
+### GetUser
+
+### EditUser
+
+### DeleteUser
+
+## Auth
+| Method         	| Endpoint  		| Verb 		| Description                              	|
+|----------------	|-----------		|------		|------------------------------------------	|
+| [Login](#login)   	  | `/auth/session` 	    | POST  	| Start a session by passing a valid user/password. Will return a **thing** |
+| [Logout](#logout)         | `/auth/session`   | DELETE  	 	| Logs the current user out and destroys their current session |
+
+### Login
+
+### Logout
