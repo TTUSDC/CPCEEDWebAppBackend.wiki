@@ -35,7 +35,7 @@ _Note: This is not the final schema of the root object, just what is currently h
     "value" : 1
   },
   "firstother" : {
-    "description" : "FIRST Program Presentations & Socials:",
+    "description" : "FIRST Program Presentations & Socials",
     "value" : 1
   },
   "firstworkshops" : {
