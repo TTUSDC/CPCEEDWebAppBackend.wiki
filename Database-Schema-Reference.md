@@ -34,13 +34,17 @@ _Note: This is not the final schema of the root object, just what is currently h
     "description" : "Community Involvement Activities",
     "value" : 1
   },
-  "first" : {
-    "description" : "FIRST Program Workshops, Presentations, and Socials",
+  "firstother" : {
+    "description" : "FIRST Program Presentations & Socials:",
+    "value" : 1
+  },
+  "firstworkshops" : {
+    "description" : "FIRST Program Workshops",
     "value" : 3
   },
   "mentor" : {
     "description" : "Mentor Meetings",
-    "value" : 2
+    "value" : 1
   },
   "other" : {
     "description" : "Other College of Engineering Workshops & Engineering Company Info Sessions",
