@@ -102,7 +102,7 @@ _Note: This is not the final schema of the root object, just what is currently h
 
 ### Event
 `/events/[EVENT-UID]`  
-**Description:** All the information for a specific event.  
+**Description:** Defined [here](https://github.com/TTUSDC/CPCEEDWebApp/wiki/Database-Objects#event)
 **Contents:** For the time being, assume all fields required.
 ```JSON
 {
