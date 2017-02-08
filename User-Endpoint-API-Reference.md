@@ -18,7 +18,6 @@ Creates a user
 
     ```json
     {
-      "uid" : "69",
       "type" : "admin",
       "credentials" : {
         "uname" : "Applesauce",
@@ -28,7 +27,7 @@ Creates a user
     ```
 -   **Response**:
 
-    STATUS 201 - Returns a link to somewhere else
+    STATUS 201 - Returns the new user's uid and a link to somewhere else
     ```json
     {
       "uid" : "70",
@@ -42,7 +41,25 @@ Modifies a user as self
 -   **Verb**: PUT
 -   **Request**:
 
+    ```json
+    {
+      "uid" : "71",
+      "newCredentials" : {
+        "uname" : "Mortimer",
+        "password" : "qwerty",
+      }
+    }
+    ```
+
 -   **Response**:
+
+    STATUS 200 - Returns a link to somewhere else
+
+    ```json
+    {
+      "url" : "www.this.com/elsewhere"
+    }
+    ```
 
 ## ModifyUser
 Modifies a user as admin
@@ -50,7 +67,25 @@ Modifies a user as admin
 -   **Verb**: PUT
 -   **Request**:
 
+    ```json
+    {
+      "uid" : "72",
+      "newCredentials" : {
+        "uname" : "Mortimer",
+        "password" : "qwerty"
+      }
+    }
+    ```
+
 -   **Response**:
+
+    STATUS 200 - Returns a link to somewhere else
+
+    ```json
+    {
+      "url" : "www.this.com/elsewhere"
+    }
+    ```
 
 ## DeleteUser
 Deletes a user
@@ -58,7 +93,21 @@ Deletes a user
 -   **Verb**: DELETE
 -   **Request**:
 
+    ```json
+    {
+      "uid" : "73"
+    }
+    ```
+    
 -   **Response**:
+
+    STATUS 200 - Returns a link to somewhere else
+
+    ```json
+    {
+      "url" : "www.this.com/elsewhere"
+    }
+    ```
 
 ## GetUser
 Returns a user
@@ -66,4 +115,24 @@ Returns a user
 -   **Verb**: GET
 -   **Request**:
 
+    ```json
+    {
+      "uid" : "74"
+    }
+    ```
+
 -   **Response**:
+
+    STATUS 200 - Returns a user and a link to somewhere else
+
+    ```json
+    {
+      "user": {
+        "uid" : "75",
+        "uname" : "ElonMusk",
+        "password" : "1234",
+        "points" : "9001"
+      },
+      "url" : "www.this.com/elsewhere"
+    }
+    ```
