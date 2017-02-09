@@ -1,4 +1,6 @@
-This page will contain schemas and additional information on the objects in the Firebase database.
+This page will contain schemas and additional information on the objects in the Firebase database.  
+
+**Note**: This page needs to stay in **sync** with the [Database Objects Page](https://github.com/TTUSDC/CPCEEDWebApp/wiki/Database-Objects)
 
 # cpceed 
 `/`  
