@@ -18,8 +18,7 @@ Creates a user
 
     ```json
     {
-      "type" : STRING (user/admin),
-      "user" : {
+      "student" : {
         "approvalStatus" : BOOLEAN,
         "email" : STRING,
         "firstName" : STRING,
@@ -27,7 +26,13 @@ Creates a user
         "points" : NUMBER,
         "role" : ENUM/STRING,
         "studentId" : NUMBER
-      } 
+      },
+      "admin" : {
+        "email" : STRING ,
+        "firstName" : STRING,
+        "lastName" : STRING,
+        "role" : ENUM/STRING
+      }
     }
     ```
 -   **Response**:
@@ -140,13 +145,21 @@ Returns a user
     ```json
     {
       "user" : {
-        "approvalStatus" : BOOLEAN,
-        "email" : STRING,
-        "firstName" : STRING,
-        "lastName" : STRING,
-        "points" : NUMBER,
-        "role" : ENUM/STRING,
-        "studentId" : NUMBER
+        "student" : {
+          "approvalStatus" : BOOLEAN,
+          "email" : STRING,
+          "firstName" : STRING,
+          "lastName" : STRING,
+          "points" : NUMBER,
+          "role" : ENUM/STRING,
+          "studentId" : NUMBER
+        },
+        "admin" : {
+          "email" : STRING ,
+          "firstName" : STRING,
+          "lastName" : STRING,
+          "role" : ENUM/STRING
+        }
       }, 
       "url" : "www.this.com/elsewhere"
     }
