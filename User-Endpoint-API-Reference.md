@@ -18,10 +18,15 @@ Creates a user
 
     ```json
     {
-      "type" : "admin",
-      "credentials" : {
-        "uname" : "Applesauce",
-        "password" : "hunter2"
+      "type" : STRING (user/admin),
+      "user" : {
+        "approvalStatus" : BOOLEAN,
+        "email" : STRING,
+        "firstName" : STRING,
+        "lastName" : STRING,
+        "points" : NUMBER,
+        "role" : ENUM/STRING,
+        "studentId" : NUMBER
       } 
     }
     ```
@@ -30,7 +35,7 @@ Creates a user
     STATUS 201 - Returns the new user's uid and a link to somewhere else
     ```json
     {
-      "uid" : "70",
+      "uid" : NUMBER,
       "url" : "https://www.this.com/somewhereelse"
     }
     ```
@@ -43,10 +48,12 @@ Modifies a user as self
 
     ```json
     {
-      "uid" : "71",
-      "newCredentials" : {
-        "uname" : "Mortimer",
-        "password" : "qwerty",
+      "uid" : NUMBER,
+      "userUpdate" : {
+        "email" : STRING,
+        "firstName" : STRING,
+        "lastName" : STRING,
+        "studentId" : NUMBER
       }
     }
     ```
@@ -69,10 +76,15 @@ Modifies a user as admin
 
     ```json
     {
-      "uid" : "72",
-      "newCredentials" : {
-        "uname" : "Mortimer",
-        "password" : "qwerty"
+      "uid" : NUMBER,
+      "userUpdate" : {
+        "approvalStatus" : BOOLEAN,
+        "email" : STRING,
+        "firstName" : STRING,
+        "lastName" : STRING,
+        "points" : NUMBER,
+        "role" : ENUM/STRING,
+        "studentId" : NUMBER
       }
     }
     ```
@@ -95,7 +107,7 @@ Deletes a user
 
     ```json
     {
-      "uid" : "73"
+      "uid" : NUMBER
     }
     ```
     
@@ -117,7 +129,7 @@ Returns a user
 
     ```json
     {
-      "uid" : "74"
+      "uid" : NUMBER
     }
     ```
 
@@ -127,12 +139,15 @@ Returns a user
 
     ```json
     {
-      "user": {
-        "uid" : "75",
-        "uname" : "ElonMusk",
-        "password" : "1234",
-        "points" : "9001"
-      },
+      "user" : {
+        "approvalStatus" : BOOLEAN,
+        "email" : STRING,
+        "firstName" : STRING,
+        "lastName" : STRING,
+        "points" : NUMBER,
+        "role" : ENUM/STRING,
+        "studentId" : NUMBER
+      }, 
       "url" : "www.this.com/elsewhere"
     }
     ```
