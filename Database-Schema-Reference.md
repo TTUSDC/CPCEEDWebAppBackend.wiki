@@ -70,8 +70,13 @@ _Note: This is not the final schema of the root object, just what is currently h
   "staff" : {
     "description" : "Advisor/Faculty/Staff Meetings",
     "value" : 1
+  },
+  "misc": {
+    "description" : "For things that don't fit any category",
+    "value" : 0
   }
 }
+
 ```
 
 ## Users
