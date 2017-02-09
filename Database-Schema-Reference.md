@@ -1,6 +1,13 @@
+**Note**: This page needs to stay in **sync** with the [Database Objects Page](https://github.com/TTUSDC/CPCEEDWebApp/wiki/Database-Objects)
+
 This page will contain schemas and additional information on the objects in the Firebase database.  
 
-**Note**: This page needs to stay in **sync** with the [Database Objects Page](https://github.com/TTUSDC/CPCEEDWebApp/wiki/Database-Objects)
+# Contents
+1. [cpceed](#cpceed)
+2. [Activity & Event points]()
+3. [Users](#Users)
+4. [Events](#Events)
+5. [Reports](#Reports)
 
 # cpceed 
 `/`  
@@ -123,6 +130,6 @@ _Note: This is not the final schema of the root object, just what is currently h
 ```
 
 
-### Reports
+## Reports
 **In Progress** 
 See [here](https://github.com/TTUSDC/CPCEEDWebApp/issues/32) to stay up to date
