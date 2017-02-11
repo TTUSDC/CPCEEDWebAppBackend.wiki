@@ -1,12 +1,17 @@
 
 # Report
-| Method         	        | Endpoint  		| Verb 		| Description                              	|
-|-------------------------------|-----------------------|---------------|------------------------------------------	|
-| [Example](#more-info)   	| `/endpoint`            | POST  	| Example description                           |
+| Method         	          | Endpoint  		| Verb 		| Description                                 |
+|---------------------------------|---------------------|---------------|---------------------------------------------|
+| [CreateReport](#createreport)	  | `/report`           | POST  	| Creates a new report.                       |
+| [ModifyReport](#modifyreport)   | `/report/:uid`      | PUT           | Modifies an existing report.                |
+| [DeleteReport](#deletereport)   | `/report/:uid`      | DELETE        | Deletes a report.                           |
+| [GetReportById](#getreportbyid) | `/report/:uid`      | GET           | Gets a specific report.                     | 
+| [GetReports](#getreports)       | `/report`           | GET           | Gets reports satisfying search parameters.  |
 
 # More Info
-Example endpoint long description
--   **Endpoint**: `/endpoint`
+## CreateReport
+Creates a new report.
+-   **Endpoint**: `/report`
 -   **Verb**: POST
 -   **Request**:
 
@@ -23,3 +28,32 @@ Example endpoint long description
       "example" : "response"
     }
     ```
+
+
+## ModifyReport
+Modifies an existing report.
+-   **Endpoint**: `/report/:uid`
+-   **Verb**: PUT
+-   **Request**:
+-   **Response**:
+
+## DeleteReport
+Deletes a report.
+-   **Endpoint**: `/report/:uid`
+-   **Verb**: DELETE
+-   **Request**:
+-   **Response**:
+
+## GetReportById
+Gets a report with a specific ID.
+-   **Endpoint**: `/report/:uid`
+-   **Verb**: GET
+-   **Request**:
+-   **Response**:
+
+## GetReports
+Gets all reports satisfying the query parameters.
+-   **Endpoint**: `/report`
+-   **Verb**: GET
+-   **Request**:
+-   **Response**:
