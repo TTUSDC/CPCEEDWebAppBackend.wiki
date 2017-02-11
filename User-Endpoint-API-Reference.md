@@ -2,7 +2,7 @@
 # User
 | Method         	        | Endpoint  		| Verb 		| Description                              	|
 |-------------------------------|-----------------------|---------------|------------------------------------------	|
-| [CreateUser](#createuser)   	| `/user/register`      | POST  	| Creates a user     |
+| [CreateUser](#createuser)   	| `/user         `      | POST  	| Creates a user     |
 | [ModifySelf](#modifyself)   	| `/user/:uid`          | PUT  	        | Modifies a user as self                  |
 | [ModifyUser](#modifyuser)   	| `/user/:uid`          | PUT  	        | Modifies a user as admin                  |
 | [DeleteUser](#deleteuser)   	| `/user/:uid`          | DELETE        | Deletes a user                                |
@@ -53,7 +53,6 @@ Modifies a user as self
 
     ```json
     {
-      "uid" : NUMBER,
       "userUpdate" : {
         "email" : STRING,
         "firstName" : STRING,
@@ -81,7 +80,6 @@ Modifies a user as admin
 
     ```json
     {
-      "uid" : NUMBER,
       "userUpdate" : {
         "approvalStatus" : BOOLEAN,
         "email" : STRING,
@@ -110,11 +108,7 @@ Deletes a user
 -   **Verb**: DELETE
 -   **Request**:
 
-    ```json
-    {
-      "uid" : NUMBER
-    }
-    ```
+    Uid passed to endpoint suffices for request
     
 -   **Response**:
 
@@ -132,11 +126,7 @@ Returns a user
 -   **Verb**: GET
 -   **Request**:
 
-    ```json
-    {
-      "uid" : NUMBER
-    }
-    ```
+    Uid passed to endpoint suffices for request
 
 -   **Response**:
 
