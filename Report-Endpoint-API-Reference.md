@@ -6,7 +6,6 @@
 | [ModifyReport](#modifyreport)   | `/report/:uid`      | PUT           | Modifies an existing report.                |
 | [DeleteReport](#deletereport)   | `/report/:uid`      | DELETE        | Deletes a report.                           |
 | [GetReportById](#getreportbyid) | `/report/:uid`      | GET           | Gets a specific report.                     | 
-| [GetReports](#getreports)       | `/report`           | GET           | Gets reports satisfying search parameters.  |
 
 # More Info
 ## CreateReport
@@ -15,45 +14,141 @@ Creates a new report.
 -   **Verb**: POST
 -   **Request**:
 
+    For event reports:
+
     ```json
     {
-      "example" : "request"
+      "type" : ENUM/STRING,
+      "student" : USER-UID,
+      "event" : EVENT-UID,
     }
     ```
+
+    For other reports:
+
+    ```json
+    {
+      "type" : ENUM/STRING,
+      "student" : USER-UID,
+      "category" : ENUM/STRING,
+      "datetime" : DATE-TIME STRING,
+      "location" : STRING,
+      "title" : STRING,
+      "description" : STRING
+    }
+    ```
+
 -   **Response**:
 
-    STATUS 200 - EXAMPLE RESPONSE DESCRIPTION
-    ```json
-    {
-      "example" : "response"
-    }
-    ```
+    STATUS 201 - New report UID in the Location header.
 
 
 ## ModifyReport
-Modifies an existing report.
+Modifies the existing report associated with 'uid'.
 -   **Endpoint**: `/report/:uid`
 -   **Verb**: PUT
 -   **Request**:
+
+    For event reports:
+
+    ```json
+    {
+      "type" : ENUM/STRING,
+      "approvalStatus" : ENUM/STRING,
+      "student" : USER-UID,
+      "event" : EVENT-UID,
+    }
+    ```
+
+    For other reports:
+
+    ```json
+    {
+      "type" : ENUM/STRING,
+      "approvalStatus" : ENUM/STRING,
+      "student" : USER-UID,
+      "category" : ENUM/STRING,
+      "datetime" : DATE-TIME STRING,
+      "location" : STRING,
+      "title" : STRING,
+      "description" : STRING
+    }
+    ```
+
 -   **Response**:
 
+    STATUS 200 - The updated object.
+
+    For event reports:
+
+    ```json
+    {
+      "type" : ENUM/STRING,
+      "approvalStatus" : ENUM/STRING,
+      "student" : USER-UID,
+      "event" : EVENT-UID,
+    }
+    ```
+
+    For other reports:
+
+    ```json
+    {
+      "type" : ENUM/STRING,
+      "approvalStatus" : ENUM/STRING,
+      "student" : USER-UID,
+      "category" : ENUM/STRING,
+      "datetime" : DATE-TIME STRING,
+      "location" : STRING,
+      "title" : STRING,
+      "description" : STRING
+    }
+    ```
+
 ## DeleteReport
-Deletes a report.
+Deletes the report associated with 'uid'.
 -   **Endpoint**: `/report/:uid`
 -   **Verb**: DELETE
--   **Request**:
+-   **Request**:  None (just 'uid' in endpoint).
 -   **Response**:
+
+    STATUS 204 - If the report has been deleted.
+
+    STATUS 202 - If the report will be deleted, but had not been deleted when the response was sent.
 
 ## GetReportById
 Gets a report with a specific ID.
 -   **Endpoint**: `/report/:uid`
 -   **Verb**: GET
--   **Request**:
+-   **Request**:  None (just 'uid' in endpoint).
 -   **Response**:
 
-## GetReports
-Gets all reports satisfying the query parameters.
--   **Endpoint**: `/report`
--   **Verb**: GET
--   **Request**:
--   **Response**:
+    STATUS 200 - The report associated with 'uid'.
+    
+    For event reports:
+
+    ```json
+    {
+      "type" : ENUM/STRING,
+      "approvalStatus" : ENUM/STRING,
+      "student" : USER-UID,
+      "event" : EVENT-UID,
+      "points" : NUMBER
+    }
+    ```
+
+    For other reports:
+
+    ```json
+    {
+      "type" : ENUM/STRING,
+      "approvalStatus" : ENUM/STRING,
+      "student" : USER-UID,
+      "category" : ENUM/STRING,
+      "datetime" : DATE-TIME STRING,
+      "location" : STRING,
+      "title" : STRING,
+      "description" : STRING,
+      "points" : NUMBER
+    }
+    ```
