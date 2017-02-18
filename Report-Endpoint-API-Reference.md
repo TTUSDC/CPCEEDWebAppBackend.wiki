@@ -6,6 +6,7 @@
 | [ModifyReport](#modifyreport)   | `/report/:uid`      | PUT           | Modifies an existing report.                |
 | [DeleteReport](#deletereport)   | `/report/:uid`      | DELETE        | Deletes a report.                           |
 | [GetReportById](#getreportbyid) | `/report/:uid`      | GET           | Gets a specific report.                     | 
+| [GetAllReports](#getallreports) | `/report`           | GET           | Gets all reports.                           |                    
 
 # More Info
 ## CreateReport
@@ -150,5 +151,42 @@ Gets a report with a specific ID.
       "title" : STRING,
       "description" : STRING,
       "points" : NUMBER
+    }
+    ```
+
+## GetAllReports
+Gets all reports.
+-   **Endpoint**: `/report`
+-   **Verb**: GET
+-   **Request**:  None (will be changed to accept query parameters in the future).
+-   **Response**:
+
+    STATUS 200 - An array with all reports to which the user has access.
+    
+    For event reports and other reports:
+
+    ```json
+    {
+      "reports" : [{
+        "type" : ENUM/STRING,
+        "approvalStatus" : ENUM/STRING,
+        "student" : USER-UID,
+        "category" : ENUM/STRING,
+        "datetime" : DATE-TIME STRING,
+        "location" : STRING,
+        "title" : STRING,
+        "description" : STRING,
+        "points" : NUMBER
+      },
+      {
+        "type" : ENUM/STRING,
+        "approvalStatus" : ENUM/STRING,
+        "student" : USER-UID,
+        "event" : EVENT-UID,
+        "points" : NUMBER
+      },
+      {
+        ...
+      }]
     }
     ```
