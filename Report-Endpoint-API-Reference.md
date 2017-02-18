@@ -167,7 +167,7 @@ Gets all reports.
 
     ```json
     {
-      "reports" : [{
+      "report_uid1" : {
         "type" : ENUM/STRING,
         "approvalStatus" : ENUM/STRING,
         "student" : USER-UID,
@@ -178,15 +178,12 @@ Gets all reports.
         "description" : STRING,
         "points" : NUMBER
       },
-      {
+      "report_uid2" : {
         "type" : ENUM/STRING,
         "approvalStatus" : ENUM/STRING,
         "student" : USER-UID,
         "event" : EVENT-UID,
         "points" : NUMBER
-      },
-      {
-        ...
-      }]
+      }
     }
     ```
