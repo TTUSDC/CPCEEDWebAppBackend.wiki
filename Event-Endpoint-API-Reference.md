@@ -1,25 +1,72 @@
-
 # Event
-| Method         	        | Endpoint  		| Verb 		| Description                              	|
-|-------------------------------|-----------------------|---------------|------------------------------------------	|
-| [Example](#more-info)   	| `/endpoint`            | POST  	| Example description                           |
+|Method | Endpoint | Verb | Description |
+|-|-|-|-|
+| [createEvent](#createEvent) | `/event/:eventuid`|POST | Creates a new event. |
+|[getEventByID](#getEventByID) |`/event/:eventuid` |GET| Gets a specific event. |
+|[deleteEvent](#deleteEvent) | `/event/:eventuid`|DELETE | Deletes an event. |
+|[getAllEvents](#getAllEvents) |`/event/` |GET| Gets all events |
 
 # More Info
-Example endpoint long description
--   **Endpoint**: `/endpoint`
--   **Verb**: POST
--   **Request**:
+## createEvent
+Creates a new event.
+-  **Endpoint**: `/event/:eventuid`
+- **Verb**: POST
+- **Request**:
+```json
+{
+  "category" : ENUM/STRING,
+  "contact" : STRING,
+  "creator" : USER-UID,
+  "datetime" : DATE-TIME STRING,
+  "description" : STRING,
+  "location" : STRING,
+  "title" : STRING
+}
+```
 
-    ```json
-    {
-      "example" : "request"
-    }
-    ```
--   **Response**:
+- **Response**: Status 200
 
-    STATUS 200 - EXAMPLE RESPONSE DESCRIPTION
-    ```json
-    {
-      "example" : "response"
-    }
-    ```
+## getEventByID
+Gets a specific event
+- **Endpoint**:`/event:eventuid`
+- **Verb**: GET
+- **Request**:
+```json
+{
+  "eventuid" : EVENT-UID
+}
+```
+- **Response**:
+```json
+{
+  "event": EVENT
+}
+```
+
+## deleteEvent
+Deletes an event.
+- **Endpoint**: `/event/eventuid`
+- **Verb**: DELETE
+- **Request**:
+```json
+{
+  "eventuid": EVENT-UID
+}
+```
+
+- **Response**: status 200
+
+
+## getAllEvents
+Gets all events.
+- **Endpoint**: `/event/`
+- **Verb**: GET
+- **Request**: NULL
+- **Response**:
+```json
+{
+  "eventuid1": EVENT,
+  "eventuid2": EVENT,
+  ...
+}
+```
