@@ -1,7 +1,7 @@
 # Event
 |Method | Endpoint | Verb | Description |
 |-------|----------|------|-------------|
-| [createEvent](#createEvent) | `/event/:eventuid`|POST | Creates a new event. |
+| [createEvent](#createevent) | `/event/:eventuid`|POST | Creates a new event. |
 |[getEventByID](#getEventByID) |`/event/:eventuid` |GET| Gets a specific event. |
 |[deleteEvent](#deleteEvent) | `/event/:eventuid`|DELETE | Deletes an event. |
 |[getAllEvents](#getAllEvents) |`/event/` |GET| Gets all events |
