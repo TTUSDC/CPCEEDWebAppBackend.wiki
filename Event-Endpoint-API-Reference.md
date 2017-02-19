@@ -2,9 +2,9 @@
 |Method | Endpoint | Verb | Description |
 |-------|----------|------|-------------|
 | [createEvent](#createevent) | `/event/:eventuid`|POST | Creates a new event. |
-|[getEventByID](#getEventByID) |`/event/:eventuid` |GET| Gets a specific event. |
-|[deleteEvent](#deleteEvent) | `/event/:eventuid`|DELETE | Deletes an event. |
-|[getAllEvents](#getAllEvents) |`/event/` |GET| Gets all events |
+|[getEventByID](#geteventbyid) |`/event/:eventuid` |GET| Gets a specific event. |
+|[deleteEvent](#deleteevent) | `/event/:eventuid`|DELETE | Deletes an event. |
+|[getAllEvents](#getallevents) |`/event/` |GET| Gets all events |
 
 # More Info
 ## createEvent
