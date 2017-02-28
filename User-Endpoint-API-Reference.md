@@ -3,8 +3,7 @@
 | Method         	        | Endpoint  		| Verb 		| Description                              	|
 |-------------------------------|-----------------------|---------------|------------------------------------------	|
 | [CreateUser](#createuser)   	| `/user         `      | POST  	| Creates a user     |
-| [ModifySelf](#modifyself)   	| `/user/:uid`          | PUT  	        | Modifies a user as self                  |
-| [ModifyUser](#modifyuser)   	| `/user/:uid`          | PUT  	        | Modifies a user as admin                  |
+| [ModifyUser](#modifyuser)   	| `/user/:uid`          | PUT  	        | Modifies a user                  |
 | [DeleteUser](#deleteuser)   	| `/user/:uid`          | DELETE        | Deletes a user                                |
 | [GetUser](#getuser)   	| `/user/:uid`          | GET  	        | Returns a user                                |
 
@@ -12,7 +11,7 @@
 
 ## CreateUser
 Creates a user
--   **Endpoint**: `/user/register`
+-   **Endpoint**: `/user`
 -   **Verb**: POST
 -   **Request**:
 
@@ -31,43 +30,16 @@ Creates a user
     ```
 -   **Response**:
 
-    STATUS 201 - Returns the new user's uid and a link to somewhere else
+    STATUS 201 - Returns the new user's uid
+
     ```json
     {
       "uid" : NUMBER,
-      "url" : "https://www.this.com/somewhereelse"
-    }
-    ```
-
-## ModifySelf
-Modifies a user as self
--   **Endpoint**: `/user/:uid`
--   **Verb**: PUT
--   **Request**:
-
-    ```json
-    {
-      "userUpdate" : {
-        "email" : STRING,
-        "firstName" : STRING,
-        "lastName" : STRING,
-        "studentId" : NUMBER
-      }
-    }
-    ```
-
--   **Response**:
-
-    STATUS 200 - Returns a link to somewhere else
-
-    ```json
-    {
-      "url" : "www.this.com/elsewhere"
     }
     ```
 
 ## ModifyUser
-Modifies a user as admin
+Modifies a user
 -   **Endpoint**: `/user/:uid`
 -   **Verb**: PUT
 -   **Request**:
@@ -75,6 +47,7 @@ Modifies a user as admin
     ```json
     {
       "userUpdate" : {
+        "requesterId" : NUMBER
         "approvalStatus" : BOOLEAN,
         "email" : STRING,
         "firstName" : STRING,
@@ -88,13 +61,7 @@ Modifies a user as admin
 
 -   **Response**:
 
-    STATUS 200 - Returns a link to somewhere else
-
-    ```json
-    {
-      "url" : "www.this.com/elsewhere"
-    }
-    ```
+    STATUS 200
 
 ## DeleteUser
 Deletes a user
@@ -102,17 +69,11 @@ Deletes a user
 -   **Verb**: DELETE
 -   **Request**:
 
-    Uid passed to endpoint suffices for request
+    None
     
 -   **Response**:
 
-    STATUS 200 - Returns a link to somewhere else
-
-    ```json
-    {
-      "url" : "www.this.com/elsewhere"
-    }
-    ```
+    STATUS 200
 
 ## GetUser
 Returns a user
@@ -120,15 +81,15 @@ Returns a user
 -   **Verb**: GET
 -   **Request**:
 
-    Uid passed to endpoint suffices for request
+    None
 
 -   **Response**:
 
-    STATUS 200 - Returns a user and a link to somewhere else
+    STATUS 200 - Returns either a student or an admin, and a link to somewhere else
 
     ```json
     {
-      "user" : {
+      "student" : {
         "approvalStatus" : BOOLEAN,
         "email" : STRING,
         "firstName" : STRING,
@@ -140,3 +101,18 @@ Returns a user
       "url" : "www.this.com/elsewhere"
     }
     ```
+
+    **OR**
+
+    ```json
+    {
+      "admin" : {
+        "email" : STRING,
+        "firstName" : STRING,
+        "lastName" : STRING,
+        "role" : ENUM/STRING,
+      }, 
+      "url" : "www.this.com/elsewhere"
+    }
+    ```
+    
