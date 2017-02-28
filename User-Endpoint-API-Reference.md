@@ -47,7 +47,7 @@ Modifies a user
     ```json
     {
       "userUpdate" : {
-        "requesterId" : NUMBER
+        "requesterUid" : NUMBER
         "approvalStatus" : BOOLEAN,
         "email" : STRING,
         "firstName" : STRING,
