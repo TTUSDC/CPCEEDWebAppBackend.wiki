@@ -136,5 +136,32 @@ _Note: This is not the final schema of the root object, just what is currently h
 
 
 ## Reports
-**In Progress** 
-See [here](https://github.com/TTUSDC/CPCEEDWebApp/issues/32) to stay up to date
+
+**in progress**
+
+**Contents:** For the time being, assume all fields required.
+
+For event reports:
+
+    ```json
+    {
+      "type" : ENUM/STRING,
+      "student" : USER-UID,
+      "event" : EVENT-UID,
+    }
+    ```
+
+    For other reports:
+
+    ```json
+    {
+      "type" : ENUM/STRING,
+      "student" : USER-UID,
+      "category" : ENUM/STRING,
+      "datetime" : DATE-TIME STRING,
+      "location" : STRING,
+      "title" : STRING,
+      "description" : STRING
+    }
+    ```
+
