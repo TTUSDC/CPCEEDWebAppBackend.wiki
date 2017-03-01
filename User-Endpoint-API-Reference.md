@@ -17,15 +17,24 @@ Creates a user
 
     ```json
     {
-      "user" : {
-        "approvalStatus" : BOOLEAN,
-        "email" : STRING,
-        "firstName" : STRING,
-        "lastName" : STRING,
-        "points" : NUMBER,
-        "role" : ENUM/STRING,
-        "studentId" : NUMBER
-      }
+      "approvalStatus" : BOOLEAN,
+      "email" : STRING ,
+      "firstName" : STRING,
+      "lastName" : STRING,
+      "points" : {
+        "career" : NUMBER,
+        "community" : NUMBER,
+        "firstother" : NUMBER,
+        "firstworkshops" : NUMBER,
+        "mentor" : NUMBER,
+        "other" : NUMBER,
+        "outreach" : NUMBER,
+        "professor" : NUMBER,
+        "staff" :NUMBER,
+        "misc": NUMBER,
+      },
+      "role" : ENUM/STRING,
+      "studentId" : STRING
     }
     ```
 -   **Response**:
@@ -46,16 +55,25 @@ Modifies a user
 
     ```json
     {
-      "userUpdate" : {
-        "requesterUid" : NUMBER
-        "approvalStatus" : BOOLEAN,
-        "email" : STRING,
-        "firstName" : STRING,
-        "lastName" : STRING,
-        "points" : NUMBER,
-        "role" : ENUM/STRING,
-        "studentId" : NUMBER
-      }
+      "requesterUid" : NUMBER,
+      "approvalStatus" : BOOLEAN,
+      "email" : STRING ,
+      "firstName" : STRING,
+      "lastName" : STRING,
+      "points" : {
+        "career" : NUMBER,
+        "community" : NUMBER,
+        "firstother" : NUMBER,
+        "firstworkshops" : NUMBER,
+        "mentor" : NUMBER,
+        "other" : NUMBER,
+        "outreach" : NUMBER,
+        "professor" : NUMBER,
+        "staff" :NUMBER,
+        "misc": NUMBER,
+      },
+      "role" : ENUM/STRING,
+      "studentId" : STRING
     }
     ```
 
@@ -91,19 +109,31 @@ Returns a user
     {
       "student" : {
         "approvalStatus" : BOOLEAN,
-        "email" : STRING,
+        "email" : STRING ,
         "firstName" : STRING,
         "lastName" : STRING,
-        "points" : NUMBER,
+        "points" : {
+          "career" : NUMBER,
+          "community" : NUMBER,
+          "firstother" : NUMBER,
+          "firstworkshops" : NUMBER,
+          "mentor" : NUMBER,
+          "other" : NUMBER,
+          "outreach" : NUMBER,
+          "professor" : NUMBER,
+          "staff" :NUMBER,
+          "misc": NUMBER,
+        },
         "role" : ENUM/STRING,
-        "studentId" : NUMBER
-      }, 
+        "studentId" : STRING
+      },
       "url" : "www.this.com/elsewhere"
     }
     ```
 
     **OR**
 
+    **Admin**
     ```json
     {
       "admin" : {
