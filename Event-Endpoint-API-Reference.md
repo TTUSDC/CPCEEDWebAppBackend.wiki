@@ -9,7 +9,7 @@
 # More Info
 ## createEvent
 Creates a new event.
--  **Endpoint**: `/event/:eventuid`
+-  **Endpoint**: `/event/`
 - **Verb**: POST
 - **Request**:
 ```json
@@ -25,8 +25,17 @@ Creates a new event.
 ```
 
 - **Response**: Status 200
+```json
+{
+  "eventuid": EVENT-UID
+}
+```
+
+
 
 ## getEventByID
+[Database Schema Reference](https://github.com/TTUSDC/CPCEEDWebAppBackend/wiki/Database-Schema-Reference#events)
+
 Gets a specific event
 - **Endpoint**:`/event/:eventuid`
 - **Verb**: GET
