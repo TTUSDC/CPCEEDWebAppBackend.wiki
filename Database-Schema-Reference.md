@@ -98,7 +98,7 @@ _Note: This is not the final schema of the root object, just what is currently h
   "lastName" : STRING,
   "points" : NUMBER,
   "role" : ENUM/STRING,
-  "studentId" : NUMBER
+  "studentId" : STRING
 }
 ```
 
