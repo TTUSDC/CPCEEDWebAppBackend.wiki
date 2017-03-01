@@ -28,7 +28,7 @@ Creates a new event.
 
 ## getEventByID
 Gets a specific event
-- **Endpoint**:`/event:eventuid`
+- **Endpoint**:`/event/:eventuid`
 - **Verb**: GET
 - **Request**:
 ```json
@@ -45,7 +45,7 @@ Gets a specific event
 
 ## deleteEvent
 Deletes an event.
-- **Endpoint**: `/event/eventuid`
+- **Endpoint**: `/event/:eventuid`
 - **Verb**: DELETE
 - **Request**:
 ```json
