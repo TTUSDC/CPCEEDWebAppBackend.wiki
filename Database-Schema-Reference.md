@@ -9,7 +9,7 @@ This page will contain schemas and additional information on the objects in the 
 4. [Events](#events)
 5. [Reports](#reports)
 
-# cpceed 
+# cpceed
 `/`  
 **Description**: This is the top layer of the database where all else spawns from.    
 **Contents**:
@@ -96,7 +96,20 @@ _Note: This is not the final schema of the root object, just what is currently h
   "email" : STRING ,
   "firstName" : STRING,
   "lastName" : STRING,
-  "points" : NUMBER,
+  "points" : {
+    {
+      "career" : NUMBER,
+      "community" : NUMBER,
+      "firstother" : NUMBER,
+      "firstworkshops" : NUMBER,
+      "mentor" : NUMBER,
+      "other" : NUMBER,
+      "outreach" : NUMBER,
+      "professor" : NUMBER,
+      "staff" :NUMBER,
+      "misc": NUMBER,
+    }
+  },
   "role" : ENUM/STRING,
   "studentId" : STRING
 }
@@ -163,4 +176,3 @@ For other reports:
   "description" : STRING
 }
 ```
-
