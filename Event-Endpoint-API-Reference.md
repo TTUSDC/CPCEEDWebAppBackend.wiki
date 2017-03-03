@@ -24,7 +24,7 @@ Creates a new event.
 }
 ```
 
-- **Response**: Status 200
+- **Response**: Status 201
 ```json
 {
   "eventuid": EVENT-UID
@@ -45,7 +45,7 @@ Gets a specific event
   "eventuid" : EVENT-UID
 }
 ```
-- **Response**:
+- **Response**: Status 200
 ```json
 {
   "event": EVENT
@@ -71,7 +71,7 @@ Gets all events.
 - **Endpoint**: `/event/`
 - **Verb**: GET
 - **Request**: NULL
-- **Response**:
+- **Response**: Status 200
 ```json
 {
   "eventuid1": EVENT,
