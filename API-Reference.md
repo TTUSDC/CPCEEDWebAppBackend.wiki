@@ -96,10 +96,10 @@ Creates an event from a JSON representation.
 ### DeleteUser
 
 ## Auth
-| Method         	| Endpoint  		| Verb 		| Description                              	|
-|----------------	|-----------		|------		|------------------------------------------	|
-| [Login](#login)   	  | `/auth/session` 	    | POST  	| Start a session by passing a valid user/password. Will return a **thing** |
-| [Logout](#logout)         | `/auth/session`   | DELETE  	 	| Logs the current user out and destroys their current session |
+| Method            | Endpoint             | Verb   | Description                                                      |
+|-------------------|----------------------|--------|------------------------------------------------------------------|
+| [Login](#login)   | `/auth/session`      | POST   | Start a session with a valid user/password and returns **thing** |
+| [Logout](#logout) | `/auth/session/:uid` | DELETE | Logs the current user out and destroys their current session     |
 
 ### Login
 
