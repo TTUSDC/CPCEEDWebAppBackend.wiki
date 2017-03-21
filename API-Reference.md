@@ -98,9 +98,15 @@ Creates an event from a JSON representation.
 ## Auth
 | Method            | Endpoint             | Verb   | Description                                                      |
 |-------------------|----------------------|--------|------------------------------------------------------------------|
-| [Login](#login)   | `/auth/session`      | POST   | Start a session with a valid user/password and returns **thing** |
-| [Logout](#logout) | `/auth/session/:uid` | DELETE | Logs the current user out and destroys their current session     |
+| [Login](#login)   | `/auth`              | POST   | Start a session with a valid email/password and returns a token  |
+| [Logout](#logout) | `/auth`              | DELETE | Given a token, destroy the given token                           |
+| [Create](#create) | `/auth/create`       | POST   | Create a `auth_user` with a email/password                       |
+| [Role](#role)     | `/auth`              | GET    | Given a token, returns the associated user role                  |
 
-### Login
+### [Login](//github.com/TTUSDC/CPCEEDWebAppBackend/wiki/Auth-Endpoint-API-Reference#login)
 
-### Logout
+### [Logout](//github.com/TTUSDC/CPCEEDWebAppBackend/wiki/Auth-Endpoint-API-Reference#logout)
+
+### [Create](//github.com/TTUSDC/CPCEEDWebAppBackend/wiki/Auth-Endpoint-API-Reference#create)
+
+### [Role](//github.com/TTUSDC/CPCEEDWebAppBackend/wiki/Auth-Endpoint-API-Reference#role)
