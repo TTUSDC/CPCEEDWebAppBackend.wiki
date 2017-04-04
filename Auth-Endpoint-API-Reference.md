@@ -61,7 +61,7 @@ Create a `auth_user` with a email/password and role.
     {
       "email" : STRING,
       "password": STRING,
-      "role": ENUM
+      "role": ENUM [STUDENT, COORDINATOR]
     }
     ```
 
@@ -92,7 +92,7 @@ Given a token, returns the associated user role.
     STATUS 201 - Success
     ```json
     { 
-      "role": ENUM
+      "role": ENUM [STUDENT, COORDINATOR]
     }
     ```
 
