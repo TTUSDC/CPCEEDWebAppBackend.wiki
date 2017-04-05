@@ -8,6 +8,7 @@ This page will contain schemas and additional information on the objects in the 
 3. [Users](#users)
 4. [Events](#events)
 5. [Reports](#reports)
+6. [Auth](#auth)
 
 # cpceed
 `/`  
@@ -174,5 +175,24 @@ For other reports:
   "location" : STRING,
   "title" : STRING,
   "description" : STRING
+}
+```
+
+## Auth
+
+### AuthUser
+```JSON
+{
+  "email" : STRING,
+  "password" : STRING,
+  "role" : ENUM/STRING
+}
+```
+
+### Session
+```JSON
+{
+  "email" : STRING,
+  "token" : STRING
 }
 ```
